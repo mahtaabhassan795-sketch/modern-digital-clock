@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pakistan Digital Clock</title>
+
+    <style>
+
+        /* ---------- BASIC PAGE ---------- */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-family: Arial, Helvetica, sans-serif;
+
+            background:
+                radial-gradient(circle at top left, #243b55, transparent 45%),
+                radial-gradient(circle at bottom right, #141e30, transparent 50%),
+                #080b12;
+
+            color: white;
+
+            overflow: hidden;
+        }
+
+
+        /* ---------- BACKGROUND GLOW ---------- */
+
+        body::before {
+            content: "";
+
+            position: absolute;
+
+            width: 500px;
+            height: 500px;
+
+            background: rgba(0, 180, 255, 0.08);
+
+            border-radius: 50%;
+
+            filter: blur(80px);
+
+            top: -150px;
+            left: -150px;
+        }
+
+
+        body::after {
+            content: "";
+
+            position: absolute;
+
+            width: 450px;
+            height: 450px;
+
+            background: rgba(100, 70, 255, 0.08);
+
+            border-radius: 50%;
+
+            filter: blur(90px);
+
+            bottom: -150px;
+            right: -150px;
+        }
+
+
+        /* ---------- CLOCK CONTAINER ---------- */
+
+        .clock-container {
+
+            position: relative;
+
+            width: min(850px, 90%);
+
+            padding: 55px 45px;
+
+            text-align: center;
+
+            background: rgba(255, 255, 255, 0.06);
+
+            border: 1px solid rgba(255, 255, 255, 0.12);
+
+            border-radius: 30px;
+
+            backdrop-filter: blur(20px);
+
+            box-shadow:
+                0 25px 70px rgba(0, 0, 0, 0.45),
+                inset 0 1px 1px rgba(255, 255, 255, 0.08);
+
+            z-index: 1;
+        }
+
+
+        /* ---------- TITLE ---------- */
+
+        .title {
+
+            font-size: 14px;
+
+            letter-spacing: 5px;
+
+            text-transform: uppercase;
+
+            color: rgba(255, 255, 255, 0.55);
+
+            margin-bottom: 20px;
+        }
+
+
+        /* ---------- MAIN CLOCK ---------- */
+
+        #clock {
+
+            font-size: clamp(55px, 10vw, 115px);
+
+            font-weight: 600;
+
+            letter-spacing: 3px;
+
+            line-height: 1;
+
+            margin: 10px 0 20px;
+
+            font-variant-numeric: tabular-nums;
+
+            text-shadow:
+                0 0 25px rgba(255, 255, 255, 0.12);
+        }
+
+
+        /* ---------- DATE ---------- */
+
+        #date {
+
+            font-size: 18px;
+
+            color: rgba(255, 255, 255, 0.65);
+
+            letter-spacing: 1px;
+
+            margin-bottom: 35px;
+        }
+
+
+        /* ---------- TIMEZONE ---------- */
+
+        .timezone {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            padding: 9px 16px;
+
+            border-radius: 50px;
+
+            background: rgba(255, 255, 255, 0.07);
+
+            border: 1px solid rgba(255, 255, 255, 0.08);
+
+            color: rgba(255, 255, 255, 0.65);
+
+            font-size: 13px;
+
+            letter-spacing: 1px;
+        }
+
+
+        /* ---------- STATUS DOT ---------- */
+
+        .status-dot {
+
+            width: 7px;
+
+            height: 7px;
+
+            border-radius: 50%;
+
+            background: #35e27b;
+
+            box-shadow: 0 0 10px #35e27b;
+        }
+
+
+        /* ---------- SOUND BUTTON ---------- */
+
+        #soundButton {
+
+            margin-top: 30px;
+
+            padding: 12px 20px;
+
+            border: 1px solid rgba(255, 255, 255, 0.12);
+
+            border-radius: 12px;
+
+            background: rgba(255, 255, 255, 0.07);
+
+            color: white;
+
+            cursor: pointer;
+
+            font-size: 14px;
+
+            transition: 0.2s ease;
+        }
+
+
+        #soundButton:hover {
+
+            background: rgba(255, 255, 255, 0.13);
+
+            transform: translateY(-2px);
+        }
+
+
+        /* ---------- SMALL FOOTER ---------- */
+
+        .footer {
+
+            margin-top: 25px;
+
+            font-size: 11px;
+
+            color: rgba(255, 255, 255, 0.3);
+
+            letter-spacing: 1px;
+        }
+
+
+        /* ---------- MOBILE ---------- */
+
+        @media (max-width: 600px) {
+
+            .clock-container {
+
+                padding: 40px 20px;
+
+            }
+
+            #clock {
+
+                letter-spacing: 1px;
+
+            }
+
+            #date {
+
+                font-size: 15px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <div class="clock-container">
+
+        <div class="title">
+            Pakistan Standard Time
+        </div>
+
+
+        <div id="clock">
+            12:00:00 AM
+        </div>
+
+
+        <div id="date">
+            Wednesday, September 16, 2026
+        </div>
+
+
+        <div class="timezone">
+
+            <span class="status-dot"></span>
+
+            PKT · UTC+5
+
+        </div>
+
+
+        <br>
+
+
+        <button id="soundButton">
+            🔇 Sound Off
+        </button>
+
+
+        <div class="footer">
+            DIGITAL TIMEKEEPER
+        </div>
+
+    </div>
+
+
+    <script>
+
+        /* ==========================================
+           PAKISTAN DIGITAL CLOCK
+           ========================================== */
+
+
+        let soundEnabled = false;
+
+
+        /*
+            Create an audio system.
+
+            The browser will generate a tiny
+            electronic tick instead of needing
+            an external MP3 file.
+        */
+
+        let audioContext = null;
+
+
+        /* ==========================================
+           CREATE TICK SOUND
+           ========================================== */
+
+        function playTick() {
+
+            if (!soundEnabled) {
+                return;
+            }
+
+
+            if (!audioContext) {
+
+                audioContext =
+                    new (window.AudioContext ||
+                    window.webkitAudioContext)();
+
+            }
+
+
+            const oscillator =
+                audioContext.createOscillator();
+
+
+            const gain =
+                audioContext.createGain();
+
+
+            oscillator.type = "sine";
+
+            oscillator.frequency.value = 900;
+
+
+            gain.gain.setValueAtTime(
+                0.0001,
+                audioContext.currentTime
+            );
+
+
+            gain.gain.exponentialRampToValueAtTime(
+                0.08,
+                audioContext.currentTime + 0.01
+            );
+
+
+            gain.gain.exponentialRampToValueAtTime(
+                0.0001,
+                audioContext.currentTime + 0.07
+            );
+
+
+            oscillator.connect(gain);
+
+            gain.connect(audioContext.destination);
+
+
+            oscillator.start();
+
+            oscillator.stop(
+                audioContext.currentTime + 0.08
+            );
+
+        }
+
+
+        /* ==========================================
+           UPDATE CLOCK
+           ========================================== */
+
+        function updateClock() {
+
+
+            /*
+                Get the current time.
+
+                We explicitly request the
+                Asia/Karachi timezone so that
+                the clock represents Pakistan time.
+            */
+
+            const now = new Date();
+
+
+            const timeOptions = {
+
+                timeZone: "Asia/Karachi",
+
+                hour: "numeric",
+
+                minute: "2-digit",
+
+                second: "2-digit",
+
+                hour12: true
+
+            };
+
+
+            const dateOptions = {
+
+                timeZone: "Asia/Karachi",
+
+                weekday: "long",
+
+                year: "numeric",
+
+                month: "long",
+
+                day: "numeric"
+
+            };
+
+
+            const pakistanTime =
+                new Intl.DateTimeFormat(
+                    "en-US",
+                    timeOptions
+                ).format(now);
+
+
+            const pakistanDate =
+                new Intl.DateTimeFormat(
+                    "en-US",
+                    dateOptions
+                ).format(now);
+
+
+            /*
+                Put the time on the webpage.
+            */
+
+            document.getElementById("clock")
+                .textContent = pakistanTime;
+
+
+            /*
+                Put the date on the webpage.
+            */
+
+            document.getElementById("date")
+                .textContent = pakistanDate;
+
+
+            /*
+                Play one tick.
+            */
+
+            playTick();
+
+        }
+
+
+        /* ==========================================
+           SOUND BUTTON
+           ========================================== */
+
+        const soundButton =
+            document.getElementById("soundButton");
+
+
+        soundButton.addEventListener(
+            "click",
+            function () {
+
+
+                soundEnabled =
+                    !soundEnabled;
+
+
+                if (soundEnabled) {
+
+
+                    /*
+                        Create audio context after
+                        the user has interacted with
+                        the page.
+                    */
+
+                    if (!audioContext) {
+
+                        audioContext =
+                            new (window.AudioContext ||
+                            window.webkitAudioContext)();
+
+                    }
+
+
+                    if (audioContext.state === "suspended") {
+
+                        audioContext.resume();
+
+                    }
+
+
+                    soundButton.textContent =
+                        "🔊 Sound On";
+
+
+                    /*
+                        Give an immediate test tick.
+                    */
+
+                    playTick();
+
+
+                } else {
+
+
+                    soundButton.textContent =
+                        "🔇 Sound Off";
+
+                }
+
+            }
+        );
+
+
+        /* ==========================================
+           START CLOCK
+           ========================================== */
+
+        updateClock();
+
+
+        /*
+            Update every 1 second.
+        */
+
+        setInterval(
+            updateClock,
+            1000
+        );
+
+    </script>
+
+
+</body>
+
+</html>
