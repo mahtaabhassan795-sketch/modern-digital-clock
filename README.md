@@ -5,7 +5,7 @@ A clean, modern, and responsive digital clock developed using HTML, CSS, and Jav
 
 \#\# 🌐 Live Demo
 
-\*\*\[Click Here to View the Digital Clock\](YOUR-GITHUB-PAGES-URL)\*\*
+
 
 Experience the clock directly in your browser without installing any additional software.
 
